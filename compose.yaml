@@ -12,5 +12,19 @@ services:
     volumes:
       - model_data:/models
 
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      MODEL_DIR: /models
+    volumes:
+      - model_data:/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
 volumes:
   model_data:
